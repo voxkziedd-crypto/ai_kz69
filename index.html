@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <title>My AI Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>My AI Studio</span></div>
+      <button class="new-chat" id="newChat">＋ Cuộc trò chuyện mới</button>
+      <div class="side-label">LỊCH SỬ</div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-bottom">
+        <button class="subtle-button" id="settingsOpen">⚙ Cài đặt mô hình</button>
+        <p>API riêng · Lịch sử lưu trên thiết bị</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="menuToggle" aria-label="Mở menu">☰</button>
+        <div class="top-model"><span class="status-dot"></span><span id="modelLabel">Chưa chọn model</span></div>
+        <button class="icon-button" id="settingsTop" aria-label="Cài đặt">⚙</button>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>Bạn muốn viết câu chuyện nào?</h1>
+          <p>Trợ lý sáng tác riêng của bạn. Hãy bắt đầu bằng một ý tưởng, nhân vật hoặc đoạn hội thoại.</p>
+          <div class="suggestions">
+            <button class="suggestion">Lên dàn ý cho một tiểu thuyết dài</button>
+            <button class="suggestion">Tạo hồ sơ nhân vật có chiều sâu</button>
+            <button class="suggestion">Viết tiếp đoạn truyện mình đang có</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Nhắn tin cho AI..." aria-label="Tin nhắn"></textarea>
+          <div class="composer-bottom">
+            <span class="hint">Enter để gửi · Shift + Enter xuống dòng</span>
+            <button id="send" class="send-button" aria-label="Gửi">➤</button>
+          </div>
+        </div>
+        <p class="disclaimer">Kiểm tra nội dung trước khi sử dụng. Không nhập thông tin bí mật hoặc dữ liệu cá nhân nhạy cảm.</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <div class="dialog-head"><div><h2>Cài đặt mô hình</h2><p>Thông tin API được cấu hình an toàn ở phía máy chủ.</p></div><button class="icon-button" value="cancel">✕</button></div>
+      <label>Model ID hoặc Preset ID
+        <input id="modelInput" placeholder="Ví dụ: glm-5.3-uncensored hoặc ID preset" autocomplete="off">
+      </label>
+      <label>System prompt
+        <textarea id="systemInput" rows="6" placeholder="Bạn là trợ lý sáng tác tiếng Việt..."></textarea>
+      </label>
+      <div class="two-cols">
+        <label>Temperature <input id="temperatureInput" type="number" min="0" max="2" step="0.1" value="0.9"></label>
+        <label>Max tokens <input id="tokensInput" type="number" min="64" max="8192" step="64" value="2048"></label>
+      </div>
+      <p class="small-note">Model/preset phải là ID hợp lệ trong tài khoản UncensoredLLM. Thay đổi được lưu trong trình duyệt này.</p>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Đóng</button><button class="primary-button" id="saveSettings" value="default">Lưu cài đặt</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
